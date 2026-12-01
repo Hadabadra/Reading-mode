@@ -2,8 +2,11 @@
 
 היומן המלא של כל הגרסאות מוצג בתוך התוסף ("מה חדש"), ומקורו במערך `CL` שב-`src/index.html`.
 
-## 4.0.1 — 25.11.2026 · הפיתוח מושהה
+## 4.0.2 — 01.12.2026 · הפיתוח מושהה
 - **הפיתוח מושהה.** מחכים למי שרוצה להמשיך בפיתוח: [קוד המקור](https://github.com/Hadabadra/Reading-mode) · [בקשת הצטרפות](https://github.com/Hadabadra/Reading-mode/issues/new?title=%D7%91%D7%A7%D7%A9%D7%AA%20%D7%94%D7%A6%D7%98%D7%A8%D7%A4%D7%95%D7%AA)
+- כל ייצוא והדפסה (קבצים, PDF, הדפסה) נושאים "כל הזכויות שמורות" וקישור להורדת התוסף בחנות ובגיטהאב.
+
+## 4.0.1 — 25.11.2026
 - הסתרת ניקוד, טעמים וסימני פיסוק נשמרת גם אחרי יציאה מהספר ([#8](https://github.com/Hadabadra/Reading-mode/issues/8)).
 - תיקון קריסות במעבר מהיר בין ספרים ובטעינת ספר ([#7](https://github.com/Hadabadra/Reading-mode/issues/7), [#9](https://github.com/Hadabadra/Reading-mode/issues/9), [#10](https://github.com/Hadabadra/Reading-mode/issues/10)).
 
