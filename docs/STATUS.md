@@ -52,3 +52,6 @@
 
 ## 4.1.0 — 02.12.2026
 - **פתיחה בצורת הדף**: כפתור בהגדרות (ליד "פתח ספר זה בעיון הרגיל") — `plugin.openOther` אל `com.otzaria.page-view` עם `{view:"open", bookId, bookUid, currentIndex}` (התוסף מקבל זאת ב-`plugin.page_opened`). לא מותקן — אישור ופתיחת דף התוסף בחנות. נוספה ההרשאה `plugin.open_other`.
+
+## 4.2.0 — 02.12.2026
+- **פתיחה בשני טורים**: כפתור בהגדרות — `plugin.openOther` אל `shney-turim-plugin` (אינו מקבל param; עמוד הפתיחה שלו מציג את הספרים הפתוחים מ-`reader.getCurrentState`). לא מותקן — דף החנות.
