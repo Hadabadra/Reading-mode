@@ -49,3 +49,6 @@
 - ערכת סיום משותפת (`src/hb-final.js` + `src/hb-final-data.js`, מקור: ערכת hb-final): חלון "מה חדש" אחרי עדכון, ו"כפתורים באוצריא" בהגדרות — `when` על כל פריט ב-`contributes.startup` לפי `hb.hide.<id>` באחסון התוסף.
 - שם המפתח במניפסט: Hadabadra.
 - נשאר פתוח: הגדרת מספר שורות בעמוד (דיווח במייל 09.11, issue נסגר כ"נדחה להמשך"). פרסום לחנות: חסרים הסודות OTZARIA_USER / OTZARIA_PASSWORD במאגר — ידני.
+
+## 4.1.0 — 02.12.2026
+- **פתיחה בצורת הדף**: כפתור בהגדרות (ליד "פתח ספר זה בעיון הרגיל") — `plugin.openOther` אל `com.otzaria.page-view` עם `{view:"open", bookId, bookUid, currentIndex}` (התוסף מקבל זאת ב-`plugin.page_opened`). לא מותקן — אישור ופתיחת דף התוסף בחנות. נוספה ההרשאה `plugin.open_other`.
