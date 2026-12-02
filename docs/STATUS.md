@@ -55,3 +55,6 @@
 
 ## 4.2.0 — 02.12.2026
 - **פתיחה בשני טורים**: כפתור בהגדרות — `plugin.openOther` אל `shney-turim-plugin` (אינו מקבל param; עמוד הפתיחה שלו מציג את הספרים הפתוחים מ-`reader.getCurrentState`). לא מותקן — דף החנות.
+
+## 4.3.0 — 02.12.2026
+- "צורת הדף" ו"שני טורים" גם בתפריט הלחצן בסרגל (`rm-pageview`, `rm-shney` ב-`tbChildren`, ב-`CMDS` וב-children של ה-manifest). הקוד המשותף: `openPageView`, `openShney`, `offerStore`.

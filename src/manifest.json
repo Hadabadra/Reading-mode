@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "reading-mode-plugin",
   "name": "מצב קריאה",
-  "version": "4.2.0",
+  "version": "4.3.0",
   "description": "קריאה בטורים נגללים כמו בוורד בתוך כרטיסיית הספר, עם מפרשים, סימניות, ספרייה וייצוא לוורד. פועל ללא אינטרנט",
   "author": "Hadabadra",
   "type": "webapp",
@@ -82,6 +82,16 @@
               "id": "rm-def",
               "title": "קורא ברירת מחדל",
               "icon": "book_open_24_regular"
+            },
+            {
+              "id": "rm-pageview",
+              "title": "פתיחה בתוסף ״צורת הדף״",
+              "icon": "open_24_regular"
+            },
+            {
+              "id": "rm-shney",
+              "title": "פתיחה בתוסף ״שני טורים״",
+              "icon": "text_column_two_24_regular"
             },
             {
               "id": "rm-settings",
