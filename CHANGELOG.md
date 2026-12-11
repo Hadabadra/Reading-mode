@@ -2,6 +2,11 @@
 
 היומן המלא של כל הגרסאות מוצג בתוך התוסף ("מה חדש"), ומקורו במערך `CL` שב-`src/index.html`.
 
+## 4.3.2 — 11.12.2026
+- חלונית ״מה חדש״ מוצגת עם רקע ומסגרת, ואינה מתערבבת עם הטקסט שבמסך ([#19](https://github.com/Hadabadra/Reading-mode/issues/19)).
+
+_נארז: C_
+
 ## 4.3.1 — 08.12.2026
 - 🎉 ברכות לחיים אליעזר שלמה לרגל הצטרפותו להמשך הפיתוח, אחרי שחד בדרא, המפתח הראשי, השהה את עבודתו — ורוב תודות לו! רוצים לפרגן? תנו לו כוכב בגיטהאב: [https://github.com/shlomyeisenberg-LANG](https://github.com/shlomyeisenberg-LANG)
 - שמו של חיים אליעזר שלמה נוסף לשם המפתח של התוסף. רק המפתח הראשי השהה את עבודתו — מי שעוד רוצה לעזור בפיתוח, מוזמן: [קוד המקור](https://github.com/Hadabadra/Reading-mode) · [בקשת הצטרפות](https://github.com/Hadabadra/Reading-mode/issues/new?title=%D7%91%D7%A7%D7%A9%D7%AA%20%D7%94%D7%A6%D7%98%D7%A8%D7%A4%D7%95%D7%AA) ([#16](https://github.com/Hadabadra/Reading-mode/issues/16))
