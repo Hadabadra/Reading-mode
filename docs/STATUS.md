@@ -48,7 +48,7 @@
 ## 3.1.0 — 16.11.2026 (סבב סיום, הפיתוח מושהה)
 - ערכת סיום משותפת (`src/hb-final.js` + `src/hb-final-data.js`, מקור: ערכת hb-final): חלון "מה חדש" אחרי עדכון, ו"כפתורים באוצריא" בהגדרות — `when` על כל פריט ב-`contributes.startup` לפי `hb.hide.<id>` באחסון התוסף.
 - שם המפתח במניפסט: Hadabadra.
-- נשאר פתוח: הגדרת מספר שורות בעמוד (דיווח במייל 09.11, issue נסגר כ"נדחה להמשך"). פרסום לחנות: חסרים הסודות OTZARIA_USER / OTZARIA_PASSWORD במאגר — ידני.
+- הגדרת מספר שורות בעמוד (#6) — בוצעה ב-4.5.0. פרסום לחנות: חסרים הסודות OTZARIA_USER / OTZARIA_PASSWORD במאגר — ידני.
 
 ## 4.1.0 — 02.12.2026
 - **פתיחה בצורת הדף**: כפתור בהגדרות (ליד "פתח ספר זה בעיון הרגיל") — `plugin.openOther` אל `com.otzaria.page-view` עם `{view:"open", bookId, bookUid, currentIndex}` (התוסף מקבל זאת ב-`plugin.page_opened`). לא מותקן — אישור ופתיחת דף התוסף בחנות. נוספה ההרשאה `plugin.open_other`.
@@ -58,6 +58,10 @@
 
 ## 4.3.0 — 02.12.2026
 - "צורת הדף" ו"שני טורים" גם בתפריט הלחצן בסרגל (`rm-pageview`, `rm-shney` ב-`tbChildren`, ב-`CMDS` וב-children של ה-manifest). הקוד המשותף: `openPageView`, `openShney`, `offerStore`.
+
+## 4.5.0 — 16.12.2026
+- הגדרת שורות בעמוד (`ST.lines`, נשמרת ב-PERSIST; מוגבלת למה שנכנס בחלון) — #6.
+- `report-history.js` (העותק כאן): `resolveIssues` מחפש ב-api.github.com/search/issues לפי תחילת הדיווח, עד 8 בכל פתיחה, ושומר issue/issueState. נוספו `network.access` ו-allowlist ל-api.github.com/search/issues — לפי הוראת חד בדרא ב-#16 (פריט 5).
 
 ## 4.4.0 — 16.12.2026
 - #23 שמות קדושים: ״יה״ עם אות שימוש מוחלף רק כשהוא מנוקד במפיק (״היה״, ״ליה״, ״ביה״ נשארים). בדיקת רגרסיה: `node tests/holy-names.test.js src/index.html`.

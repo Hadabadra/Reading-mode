@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "reading-mode-plugin",
   "name": "מצב קריאה",
-  "version": "4.4.0",
+  "version": "4.5.0",
   "description": "קריאה בטורים נגללים כמו בוורד בתוך כרטיסיית הספר, עם מפרשים, סימניות, ספרייה וייצוא לוורד. פועל ללא אינטרנט",
   "author": "Hadabadra, חיים אליעזר שלמה",
   "type": "webapp",
@@ -33,8 +33,15 @@
     "search.field_actions",
     "app.run_on_startup",
     "app.open_url",
-    "plugin.open_other"
+    "plugin.open_other",
+    "network.access"
   ],
+  "network": {
+    "enabled": true,
+    "allowlist": [
+      "https://api.github.com/search/issues"
+    ]
+  },
   "contributes": {
     "toolTab": {
       "title": "מצב קריאה",

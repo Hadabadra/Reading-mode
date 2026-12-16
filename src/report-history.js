@@ -2,6 +2,7 @@
    כולל את הקובץ אחרי ה-SDK. הוא עוטף את Otzaria.call: כל feedback.report שהצליח נרשם במכשיר
    (התוכן המלא, מתי, והמסלול). HB_REPORTS.open() פותח חלון עם הרשימה: לחיצה על פנייה מציגה אותה במלואה,
    את מצבה ("הועבר לאוצריא — נשלח כשיש רשת, או נאסף ע״י תוכנת הגמ״ח") וקישור לחיפוש ה-Issue שנפתח בגיט.
+   בעותק של מצב קריאה: מספר ה-Issue מתעדכן לבד (חיפוש ב-api.github.com, ר׳ resolveIssues).
    הגדרה: window.HB_REPORTS_REPO = 'Hadabadra/<repo>' לפני הטעינה (ברירת מחדל: לפי הקישור במניפסט אם ידוע). */
 (function () {
   'use strict';
@@ -61,19 +62,41 @@
     document.body.appendChild(ov); return ov;
   }
   function openItem(r) {
-    var s = status(r), u = issueUrl(r);
-    var ov = modal('הפנייה ששלחתם', '<p class="hbrh-note">' + esc(new Date(r.at).toLocaleString('he-IL')) + '</p><p><span class="hbrh-st">' + esc(s.label) + '</span></p>' +
+    var s = status(r), u = r.issueUrl || issueUrl(r);
+    var ov = modal('הפנייה ששלחתם', '<p class="hbrh-note">' + esc(new Date(r.at).toLocaleString('he-IL')) + '</p><p><span class="hbrh-st">' + esc(s.label) + '</span>' + (r.issue ? ' · פנייה #' + r.issue + (r.issueState === 'closed' ? ' — טופלה ונסגרה' : ' — פתוחה') : '') + '</p>' +
       '<pre class="hbrh-pre">' + esc(r.details || r.title) + '</pre>' +
       '<p><button class="hbrh-btn" data-gh>↗ הפנייה והתגובות עליה בגיט</button></p>' +
       '<p class="hbrh-note">לתשובה — הגיבו בגיט, או שלחו פנייה חדשה מתוקנת מהתוסף. מייל חוזר אינו מגיע לגיט.</p>');
     ov.querySelector('[data-gh]').onclick = function () { openUrl(u); };
   }
+  function issueTag(r) { return r.issue ? ' · #' + r.issue + (r.issueState === 'closed' ? ' (טופל)' : '') : ''; }
+  // מספר ה-Issue מתעדכן לבד: חיפוש ב-api.github.com/search/issues (ב-allowlist), עד 8 פניות בכל פתיחה. בלי רשת — מדלגים בשקט.
+  function resolveIssues(all, shown, ov) {
+    if (repo().indexOf('/') < 0 || typeof fetch !== 'function' || (navigator && navigator.onLine === false)) return;
+    var todo = shown.filter(function (r) { return r && (r.details || r.title) && r.issueState !== 'closed'; }).slice(0, 8), changed = false;
+    (function next(k) {
+      if (k >= todo.length) { if (changed) write(all); return; }
+      var r = todo[k], ph = String(r.details || r.title).split('\n')[0].replace(/["\\]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 50);
+      if (ph.length < 6) return next(k + 1);
+      fetch('https://api.github.com/search/issues?per_page=1&q=' + encodeURIComponent('repo:' + repo() + ' is:issue "' + ph + '"'))
+        .then(function (x) { if (!x.ok) throw 0; return x.json(); })
+        .then(function (j) {
+          var it = j && j.items && j.items[0];
+          if (it && it.number && (it.number !== r.issue || it.state !== r.issueState)) {
+            r.issue = it.number; r.issueState = it.state; r.issueUrl = it.html_url; changed = true;
+            var el = ov.querySelector('[data-i="' + shown.indexOf(r) + '"] .hbrh-no'); if (el) el.textContent = issueTag(r);
+          }
+          next(k + 1);
+        }).catch(function () { if (changed) write(all); });
+    })(0);
+  }
   function open() {
-    var l = read().slice().reverse();
+    var all = read(), l = all.slice().reverse();
     var ov = modal('הפניות ששלחתם מהתוסף', l.length ? l.map(function (r, i) {
-      return '<div class="hbrh-it" data-i="' + i + '">📤 ' + esc(new Date(r.at).toLocaleDateString('he-IL')) + ' — ' + esc(r.title || '(בלי כותרת)') + '</div>';
+      return '<div class="hbrh-it" data-i="' + i + '">📤 ' + esc(new Date(r.at).toLocaleDateString('he-IL')) + ' — ' + esc(r.title || '(בלי כותרת)') + '<span class="hbrh-no">' + esc(issueTag(r)) + '</span></div>';
     }).join('') : '<p>עדיין לא נשלחו פניות מהמכשיר הזה.</p>');
     ov.querySelectorAll('[data-i]').forEach(function (el) { el.onclick = function () { openItem(l[+el.dataset.i]); }; });
+    resolveIssues(all, l, ov);
   }
   window.HB_REPORTS = { log: log, open: open, list: read };
 })();
