@@ -183,8 +183,9 @@
     'מסדר את העמודים הקודמים…': 'Laying out the earlier pages…',
     'גלילה לצד': 'Scrolling sideways',
     'גלילה למטה': 'Scrolling down',
-    'מעבר לגלילה לצד': 'Switched to sideways scrolling',
-    'מעבר לגלילה למטה': 'Switched to scrolling down',
+    'מעבר לגלילה לצד': 'Switch to sideways scrolling',
+    'מעבר לגלילה למטה': 'Switch to scrolling down',
+    'מספר טורים…': 'Number of columns…',
     'לצד': 'Sideways',
     'למטה': 'Down',
     'ספר': 'book',
@@ -330,7 +331,20 @@
     '· אוצריא': ' · Otzaria',
     'אוצריא': 'Otzaria',
     'תוסף': 'plugin',
-    'מסמך': 'document'
+    'מסמך': 'document',
+    'כן': 'Yes',
+    'פעיל: ספרים נפתחים במצב קריאה בתוך הקורא הרגיל': 'On: books open in reading mode inside the normal reader',
+    'כבוי: ספרים נפתחים בעיון הרגיל של אוצריא': 'Off: books open in the normal Otzaria study view',
+    'לחצן ימני מלא אינו זמין במצב קריאה – לתפריט המלא חזרו לקורא הרגיל.': 'The full right-click menu is not available in reading mode — to get the full menu, return to the normal reader.',
+    'חזרה לקורא הרגיל': 'Back to the normal reader',
+    'הקובץ ריק': 'The file is empty',
+    'אפשר גם: Home / End לתחילת הספר ולסופו.': 'You can also use Home / End for the beginning and end of the book.',
+    'אפשר להתקין אותו מחנות התוספים של אוצריא. לפתוח את דף התוסף בחנות?': 'You can install it from the Otzaria plugin store. Open the plugin page in the store?',
+    'לפתוח את כל ההגדרות בחלונית התוסף?': 'Open all settings in the plugin panel?',
+    'לפתוח במצב קריאה (טורים נגללים) בתוך הקורא הרגיל?\n\nאישור – מצב קריאה בקורא הרגיל\nביטול – אפשרויות נוספות': 'Open in reading mode (scrolling columns) inside the normal reader?\n\nConfirm — reading mode in the normal reader\nCancel — more options',
+    'לפתוח בקורא הרגיל של אוצריא, במצב רגיל?\n\nאישור – קורא רגיל\nביטול – קריאה בלשונית התוסף': 'Open in the normal Otzaria reader, in the normal study view?\n\nConfirm — normal reader\nCancel — read in the plugin tab',
+    'הספר פתוח בקורא הרגיל של אוצריא, ולכן מצב קריאה אינו פעיל בו כרגע. כדי שמצב קריאה יפעל בתוך הקורא הרגיל יש להפעיל "קורא ברירת מחדל" (בהגדרות התוסף או בתפריט החץ שליד הלחצן).': 'The book is open in the normal Otzaria reader, so reading mode is not active in it right now. To make reading mode work inside the normal reader, turn on "Default reader" (in the plugin settings or in the arrow menu beside the button).',
+    'הספר פתוח בקורא הרגיל של אוצריא, ולכן מצב קריאה אינו פעיל בו כרגע. כדי שמצב קריאה יפעל בתוך הקורא הרגיל יש להפעיל "קורא ברירת מחדל" (בהגדרות התוסף או בתפריט החץ שליד הלחצן).\n\nלפתוח את הספר בחלונית של התוסף?': 'The book is open in the normal Otzaria reader, so reading mode is not active in it right now. To make reading mode work inside the normal reader, turn on "Default reader" (in the plugin settings or in the arrow menu beside the button).\n\nOpen the book in the plugin panel?'
   };
 
   /* תרגומי HTML מלאים לפסקאות עם תגיות (data-i18n) */
@@ -347,7 +361,7 @@
     [/^עמוד (\d+)$/, 'Page $1'],
     [/^עמוד (\d+) מתוך (\d+)\s*$/, 'Page $1 of $2'],
     [/^מסדר עמודים (\d+)%$/, 'Laying out pages $1%'],
-    [/^(\d+) פריטים$/, '$1 items'],
+    [/^(\d+) פריטים$/, function (m, a) { return a + (a === '1' ? ' item' : ' items'); }],
     [/^טוען את «(.+)»$/, 'Loading «$1»'],
     [/^פותח את «(.+)»$/, 'Opening «$1»'],
     [/^גרסה (.+)$/, 'Version $1'],
@@ -365,11 +379,30 @@
     [/^לא ניתן להגדיר קורא ברירת מחדל: (.+)$/, function (m, a) { return 'Cannot set the default reader: ' + t(a); }],
     [/^לא נמצא טקסט בספר «(.+)»\. נסו לפתוח אותו בקורא הרגיל של אוצריא$/, 'No text was found in the book «$1». Try opening it in the normal Otzaria reader'],
     [/^([\d,]+) פסקאות$/, '$1 paragraphs'],
-    [/^מעבר לגלילה (לצד|למטה)$/, function (m, a) { return a === 'לצד' ? 'Switched to sideways scrolling' : 'Switched to scrolling down'; }],
+    [/^מעבר לגלילה (לצד|למטה)$/, function (m, a) { return a === 'לצד' ? 'Switch to sideways scrolling' : 'Switch to scrolling down'; }],
     [/^(.+) – לחצו למעבר$/, '$1 — click to go'],
     [/^נארז: (.+)$/, 'Packaged: $1'],
     [/^(\d+) מתוך (\d+)$/, '$1 of $2'],
-    [/^התוסף ״(.+)״ אינו מותקן$/, 'The plugin «$1» is not installed']
+    [/^התוסף ״(.+)״ אינו מותקן$/, function (m, a) { return 'The plugin «' + t(a) + '» is not installed'; }],
+    [/^קורא ברירת מחדל: (.+) \(לחצו להחלפה\)$/, function (m, a) { return 'Default reader: ' + t(a) + ' (click to switch)'; }],
+    [/^קורא ברירת מחדל: (.+)$/, function (m, a) { return 'Default reader: ' + t(a); }],
+    [/^כיוון הגלילה כעת: (לצד|למטה)\.\n\nלהחליף ל(לצד|למטה)\?  \(ביטול = להמשיך\)$/, function (m, a, b) { return 'Scroll direction now: ' + t(a) + '.\n\nSwitch to ' + t(b) + '?  (Cancel = continue)'; }],
+    [/^מספר הטורים כעת: (\d+)\.\n\nלהגדיל ל-(\d+)\?  \(אישור חוזר מגדיל שוב, ביטול = להמשיך\)$/, 'Columns now: $1.\n\nIncrease to $2?  (Confirm again to increase more; Cancel = continue)'],
+    [/^מספר הטורים כעת: (\d+)\.\n\nלהקטין ל-(\d+)\?  \(אישור חוזר מקטין שוב, ביטול = להמשיך\)$/, 'Columns now: $1.\n\nDecrease to $2?  (Confirm again to decrease more; Cancel = continue)'],
+    [/^שמות קדושים כעת: (.+)\.\n\nלהחליף ל"(.+)"\?  \(ביטול = להמשיך\)$/, function (m, a, b) { return 'Sacred names now: ' + t(a) + '.\n\nSwitch to "' + t(b) + '"?  (Cancel = continue)'; }],
+    [/^קורא ברירת מחדל כעת: (.+)\.\n\nלהחליף ל"(.+)"\?  \(ביטול = להמשיך\)$/, function (m, a, b) { return 'Default reader now: ' + t(a) + '.\n\nSwitch to "' + t(b) + '"?  (Cancel = continue)'; }],
+    [/^אוצריא שלך(?: \(גרסה (.+)\))? לא מכירה את reader\.setDefaultTextReader – ייתכן שהיא קיימת רק בבנייה מענף dev$/, function (m, v) { return 'Your Otzaria' + (v ? ' (version ' + v + ')' : '') + ' does not know reader.setDefaultTextReader — it may exist only in a build from the dev branch'; }],
+    [/^· אוצריא (.+)$/, ' · Otzaria $1'],
+    [/^מתוך (\d+)$/, 'of $1'],
+    [/^הספר הפעיל · פתח במצב קריאה$/, 'Active book · Open in reading mode'],
+    [/^דף התוסף: (.+)$/, 'Plugin page: $1'],
+    [/^(שגיאה בטעינת הספר|שגיאה|לא ניתן לשנות|לא ניתן להחליף|לא ניתן לשלוח|לא ניתן לפתוח את הקובץ|לא ניתן|הייצוא נכשל): ([\s\S]+)$/, function (m, a, b) {
+      var P = { 'שגיאה בטעינת הספר': 'Error loading the book', 'שגיאה': 'Error', 'לא ניתן לשנות': 'Cannot change', 'לא ניתן להחליף': 'Cannot switch', 'לא ניתן לשלוח': 'Cannot send', 'לא ניתן לפתוח את הקובץ': 'Cannot open the file', 'לא ניתן': 'Not possible', 'הייצוא נכשל': 'Export failed' };
+      return P[a] + ': ' + t(b);
+    }],
+    [/^· #(\d+) \(טופל\)$/, '· #$1 (handled)'],
+    [/^· פנייה #(\d+) — פתוחה$/, '· report #$1 — open'],
+    [/^· פנייה #(\d+) — טופלה ונסגרה$/, '· report #$1 — handled and closed']
   ];
 
   /* ---------- מצב ---------- */
@@ -378,7 +411,7 @@
   var BOOT = null;      // שפת אוצריא מ-plugin.boot
   var observer = null;
   /* רק התוכן עצמו (שמות ספרים, כותרות, טקסט, מפרשים) נשאר בעברית; ההודעות והכפתורים שסביבו מתורגמים */
-  var CONTENT_SEL = '#scroller,#strip,.nvt,.nvx,.nvs,.tocr,.cm .tx,.cm .rf,.nm,.lb2,.cover,.prev h2,.tab>.t,select option:not([value=""]),[data-i18n-skip],script,style,[contenteditable]';
+  var CONTENT_SEL = '#scroller,#strip,.nvt,.nvx,.nvs,.tocr,.cm .tx,.cm .rf,.nm,.lb2:not(.rowtx),.cover,.prev h2,.tab>.t,select option:not([value=""]),[data-i18n-skip],script,style,[contenteditable]';
 
   function readChoice() {
     var v = null;
@@ -470,6 +503,7 @@
       document.documentElement.setAttribute('data-ui-lang', 'en');
       if (document.title) document.title = t(document.title);
       translateRoot(document.body);
+      try { if (typeof window.__readingI18nHost === 'function') window.__readingI18nHost(); } catch (e) {}
       if (!observer && typeof MutationObserver !== 'undefined') {
         observer = new MutationObserver(function (muts) {
           for (var i = 0; i < muts.length; i++) {
@@ -540,6 +574,8 @@
     if (wasEn) {
       // חזרה מעברית: התרגום שינה את ה-DOM במקום, ולכן טעינה אחת. הבחירה כבר
       // שמורה, ולכן בטעינה הבאה אין תרגום ואין טעינה נוספת — אין לופ.
+      LANG = 'he';   // תפריט הלחצן וכותרת הלשונית אצל אוצריא חוזרים לעברית לפני הטעינה
+      try { if (window.__readingI18nHost) window.__readingI18nHost(true); } catch (e) {}
       try { location.reload(); return; } catch (e) {}
     }
     applyHebrew();
@@ -587,6 +623,7 @@
     st.id = 'i18n-content-rtl';
     st.textContent = 'html[data-ui-lang="en"] #rPrev svg,html[data-ui-lang="en"] #rNext svg{transform:scaleX(-1)}' +
       'html[data-ui-lang="en"] #scroller,html[data-ui-lang="en"] #strip,html[data-ui-lang="en"] .nvt,html[data-ui-lang="en"] .nvr,html[data-ui-lang="en"] .tocr,html[data-ui-lang="en"] .nvs,html[data-ui-lang="en"] .cm{direction:rtl}' +
+      'html[data-ui-lang="en"] #cll ul,html[data-ui-lang="en"] .hbf-b ul{direction:rtl}' +   // יומן השינויים נשאר בעברית
       'html[data-ui-lang="en"] .hbf-box,html[data-ui-lang="en"] .hbrh-ov,html[data-ui-lang="en"] .hbf-card{ direction:ltr }';
     (document.head || document.documentElement).appendChild(st);
   } catch (e) {}
